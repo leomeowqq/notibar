@@ -49,6 +49,13 @@ First matching rule wins. Each urgency level has its own on-bar timeout.
 }
 ```
 
+The text is `app: summary: body`. The summary and body lengths are `maxlen`
+and `maxbody` in `config.h`.
+
+When a notification times out, an empty text comes with the class `expired`;
+when it is cleared (right click, dunst) - with the class `empty`. So a wrapper
+script that scrolls long text can finish it first.
+
 - Left click - show the latest notification as a dunst popup.
 - Right click - clear the bar (`SIGUSR1`).
 
@@ -60,7 +67,7 @@ First matching rule wins. Each urgency level has its own on-bar timeout.
 #custom-notif.critical { color: @color1; }
 ```
 
-The module gets the classes `low`, `normal`, `critical` and `empty`.
+The module gets the classes `low`, `normal`, `critical`, `empty` and `expired`.
 
 ## dunst
 

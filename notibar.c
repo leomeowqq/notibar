@@ -167,7 +167,12 @@ print_state(void)
 		put(cur.app, 24, 0);
 		fputs(": ", stdout);
 	}
-	put(*cur.summary ? cur.summary : cur.body, maxlen, 0);
+	if (*cur.summary)
+		put(cur.summary, maxlen, 0);
+	if (*cur.summary && *cur.body && maxbody)
+		fputs(": ", stdout);
+	if (*cur.body && (maxbody || !*cur.summary))
+		put(cur.body, maxbody ? maxbody : maxlen, 0);
 
 	fputs("\",\"tooltip\":\"", stdout);
 	put(cur.summary, 0, 1);
@@ -185,6 +190,16 @@ clear(void)
 {
 	memset(&cur, 0, sizeof(cur));
 	print_state();
+}
+
+/* Time is up. Empty text like clear(), but another class: a script that scrolls
+ * the text can finish the message first. */
+static void
+expire(void)
+{
+	memset(&cur, 0, sizeof(cur));
+	puts("{\"text\":\"\",\"tooltip\":\"\",\"class\":\"expired\"}");
+	fflush(stdout);
 }
 
 static int
@@ -393,7 +408,7 @@ main(void)
 			clear();
 		}
 		if (cur.active && cur.expires && now_usec() >= cur.expires)
-			clear();
+			expire();
 
 		m = NULL;
 		r = sd_bus_process(bus, &m);

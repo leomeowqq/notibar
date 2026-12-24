@@ -25,7 +25,8 @@ static const unsigned int timeouts[] = {
 };
 
 static const int show_app       = 1;   /* prefix text with "app: " */
-static const unsigned int maxlen = 60; /* max characters of text on the bar (tooltip is full) */
+static const unsigned int maxlen  = 60;  /* max characters of the title on the bar (tooltip is full) */
+static const unsigned int maxbody = 240; /* max characters of the message after it, 0 = title only */
 
 /*
  * Clear the bar when the server reports the notification closed.
